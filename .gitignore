@@ -1,0 +1,5 @@
+# Screenshots and temporary previews
+website_preview_*.png
+temp_*.html
+.DS_Store
+Thumbs.db
