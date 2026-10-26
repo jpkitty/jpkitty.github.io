@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="X-UA-Compatible" content="ie=edge">
+  
+  <title>Jonathan Poh — Software Developer & Systems</title>
+  <meta name="description" content="Personal portfolio and resume of Jonathan Adriel Poh Yi Wei. Software Developer, Systems & Infrastructure, and Technical Project Manager based in Singapore.">
+  <meta name="keywords" content="Jonathan Adriel Poh Yi Wei, Jonathan Poh, japyw, Singapore, Software Developer, Full Stack, Web3, Python, Cybersecurity, Resume">
+  <meta name="author" content="Jonathan Adriel Poh Yi Wei">
+  
+  <!-- Open Graph / Social Sharing -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://japyw.github.io/">
+  <meta property="og:title" content="Jonathan Poh — Software Developer & Systems">
+  <meta property="og:description" content="Software Developer, Systems & Infrastructure, and Technical Project Manager based in Singapore.">
+  <meta property="og:image" content="img/jon.jpg">
+
+  <!-- Google Fonts: Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  
+  <link rel="stylesheet" href="style.css">
+  
+  <script>
+    // Theme initialization (defaults to dark black design)
+    (function() {
+      const savedTheme = localStorage.getItem('theme');
+      const theme = savedTheme || 'dark';
+      document.documentElement.setAttribute('data-theme', theme);
+    })();
+  </script>
+</head>
+<body>
+
+  <!-- ==========================================================================
+       Top Navigation Bar
+       ========================================================================== -->
+  <header class="navbar" id="navbar">
+    <div class="nav-container">
+      <a href="#about" class="nav-brand">
+        <span class="status-indicator" title="Available for opportunities"></span>
+        <span class="brand-full">Jonathan Poh</span>
+        <span class="brand-short">JP</span>
+      </a>
+
+      <nav class="nav-links" id="nav-menu">
+        <a href="#about" class="nav-item">About</a>
+        <a href="#experience" class="nav-item">Experience</a>
+        <a href="#projects" class="nav-item">Projects</a>
+        <a href="#skills" class="nav-item">Skills</a>
+        <a href="#contact" class="nav-item">Contact</a>
+      </nav>
+
+      <div class="nav-actions">
+        <!-- Resume Pill Button -->
+        <a href="resume.pdf" class="nav-resume-btn" download="Jonathan_Adriel_Poh_Yi_Wei_Resume.pdf" title="Download Resume PDF">
+          <span>Resume</span>
+          <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M7 17l9.2-9.2M17 17V8H8"/>
+          </svg>
+        </a>
+
+        <!-- Theme Toggle (Dark/Light) -->
+        <button class="theme-toggle-btn" id="theme-toggle" aria-label="Toggle theme" title="Toggle Theme">
+          <svg class="icon-sun" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="5"></circle>
+            <line x1="12" y1="1" x2="12" y2="3"></line>
+            <line x1="12" y1="21" x2="12" y2="23"></line>
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+            <line x1="1" y1="12" x2="3" y2="12"></line>
+            <line x1="21" y1="12" x2="23" y2="12"></line>
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==========================================================================
+       Main Content (Centered clean layout)
+       ========================================================================== -->
+  <main class="main-content" id="about">
+    <div class="content-container">
+
+      <!-- Hero / Profile Header -->
+      <section class="hero-block">
+        <div class="status-pill">
+          <span class="pulse-dot"></span>
+          <span>Available for roles • Singapore 🇸🇬</span>
+        </div>
+
+        <div class="profile-header">
+          <div class="avatar-wrapper">
+            <img src="img/jon.jpg" alt="Jonathan Adriel Poh Yi Wei" class="avatar-image" width="76" height="76">
+          </div>
+          <div class="profile-meta">
+            <h1 class="profile-name">Jonathan Adriel Poh Yi Wei</h1>
+            <p class="profile-subtitle">Software Developer & Systems Specialist</p>
+            <div class="profile-socials">
+              <a href="https://github.com/japyw" target="_blank" rel="noopener noreferrer" class="social-pill" title="GitHub">
+                <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor">
+                  <path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/>
+                </svg>
+                <span>GitHub</span>
+              </a>
+              <a href="https://www.linkedin.com/in/japyw/" target="_blank" rel="noopener noreferrer" class="social-pill" title="LinkedIn">
+                <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor">
+                  <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/>
+                </svg>
+                <span>LinkedIn</span>
+              </a>
+              <a href="mailto:shukumaka@gmail.com" class="social-pill" title="Email">
+                <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor">
+                  <path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/>
+                </svg>
+                <span>Email</span>
+              </a>
+              <a href="resume.pdf" class="social-pill" download="Jonathan_Adriel_Poh_Yi_Wei_Resume.pdf" title="Resume PDF">
+                <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor">
+                  <path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"/>
+                </svg>
+                <span>Resume</span>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <div class="bio-text">
+          <p>
+            Software developer and technical project manager bridging engineering, systems infrastructure, and digital entrepreneurship.
+          </p>
+          <p>
+            Experienced in building <a href="https://opensea.io/collection/namelist" target="_blank" rel="noopener noreferrer" class="link-underline">Web3 initiatives</a> on Ethereum (ERC-20, ERC-721), hosting multi-user Linux server infrastructures, formulating <a href="https://vimeo.com/998968271" target="_blank" rel="noopener noreferrer" class="link-underline">e-commerce ventures</a>, and actively solving <a href="#skills" class="link-underline">Cybersecurity Capture The Flags (CTFs)</a>.
+          </p>
+          <p>
+            Graduated with a perfect GPA 5.0 / 5.0 in Business Studies from PSB Academy, combined with foundational computer science curriculum at Singapore Management University and Raffles Institution.
+          </p>
+        </div>
+      </section>
+
+      <!-- ==========================================================================
+           Work Experience Section (Clean Timeline Cards)
+           ========================================================================== -->
+      <section class="content-section" id="experience">
+        <div class="section-title-wrap">
+          <h2 class="section-title">Work Experience</h2>
+        </div>
+
+        <div class="experience-stack">
+          <!-- Experience 1 -->
+          <div class="experience-card">
+            <div class="exp-header">
+              <div class="exp-role-block">
+                <h3 class="exp-role">Project Manager & Technical Consultant</h3>
+                <span class="exp-company">Remote Freelance</span>
+              </div>
+              <div class="exp-meta">
+                <span class="exp-tag">Remote</span>
+                <span class="exp-date">2021 – 2023</span>
+              </div>
+            </div>
+            <ul class="exp-bullets">
+              <li>Formulated, launched, and validated lean digital products, including a niche e-commerce brand (<a href="https://vimeo.com/998968271" target="_blank" rel="noopener noreferrer" class="link-underline">Sleptly</a>) and experimental Web3 initiatives on Ethereum (<a href="https://opensea.io/collection/namelist" target="_blank" rel="noopener noreferrer" class="link-underline">Namelist ERC-721</a>).</li>
+              <li>Configured, hosted, and administered dedicated multi-user Linux gaming server infrastructure; managed optimization, backups, uptime monitoring, and community channels.</li>
+              <li>Applied server administration and network security skills to actively compete in Cybersecurity Capture The Flags (CTFs) since 2023.</li>
+            </ul>
+            <div class="tags-row">
+              <span class="mono-tag">Product Validation</span>
+              <span class="mono-tag">Ethereum</span>
+              <span class="mono-tag">ERC-721</span>
+              <span class="mono-tag">Linux Admin</span>
+              <span class="mono-tag">Cybersecurity CTFs</span>
+            </div>
+          </div>
+
+          <!-- Experience 2 -->
+          <div class="experience-card">
+            <div class="exp-header">
+              <div class="exp-role-block">
+                <h3 class="exp-role">Web Development Intern</h3>
+                <span class="exp-company">Print For Fun</span>
+              </div>
+              <div class="exp-meta">
+                <span class="exp-tag">Singapore</span>
+                <span class="exp-date">2017</span>
+              </div>
+            </div>
+            <ul class="exp-bullets">
+              <li>Built responsive web pages using HTML, CSS, and JavaScript to enhance user experience across e-commerce printing store.</li>
+              <li>Implemented a dynamic custom-size price checking algorithm utilizing a PHP backend to streamline quoting workflows.</li>
+              <li>Captured commercial and product photography, managing studio lighting, camera calibration, and creative composition.</li>
+            </ul>
+            <div class="tags-row">
+              <span class="mono-tag">JavaScript</span>
+              <span class="mono-tag">PHP Backend</span>
+              <span class="mono-tag">HTML5 & CSS3</span>
+              <span class="mono-tag">E-Commerce UX</span>
+              <span class="mono-tag">Photography</span>
+            </div>
+          </div>
+
+          <!-- Experience 3 -->
+          <div class="experience-card">
+            <div class="exp-header">
+              <div class="exp-role-block">
+                <h3 class="exp-role">Cocktail Server Intern</h3>
+                <span class="exp-company">Timbre Group</span>
+              </div>
+              <div class="exp-meta">
+                <span class="exp-tag">Singapore</span>
+                <span class="exp-date">2017</span>
+              </div>
+            </div>
+            <ul class="exp-bullets">
+              <li>Delivered customer service in a high-volume live music venue, anticipating customer requirements during peak service.</li>
+              <li>Collaborated closely with bar and floor teams to ensure rapid beverage delivery and synchronized floor operations.</li>
+              <li>Enforced strict compliance with state liquor laws, patron age verification, and hygiene standards.</li>
+            </ul>
+            <div class="tags-row">
+              <span class="mono-tag">Customer Relations</span>
+              <span class="mono-tag">Fast-Paced Operations</span>
+              <span class="mono-tag">Team Coordination</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==========================================================================
+           Featured Projects Section (Modular 2-Column Grid)
+           ========================================================================== -->
+      <section class="content-section" id="projects">
+        <div class="section-title-wrap">
+          <h2 class="section-title">Featured Projects</h2>
+        </div>
+
+        <div class="projects-grid">
+          <!-- Project 1: Namelist -->
+          <a class="project-box" href="https://opensea.io/collection/namelist" target="_blank" rel="noopener noreferrer">
+            <div class="project-box-top">
+              <span class="category-chip">Web3 Initiative</span>
+              <div class="project-date-link">
+                <span>2022</span>
+                <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M7 17l9.2-9.2M17 17V8H8"/>
+                </svg>
+              </div>
+            </div>
+            <h3 class="project-box-title">Namelist</h3>
+            <p class="project-box-desc">
+              Experimental Web3 NFT smart contract initiative on Ethereum utilizing ERC-721 token standards, rarity metadata, and secondary trading integration.
+            </p>
+            <div class="project-box-tags">
+              <span class="mono-tag">Solidity</span>
+              <span class="mono-tag">Ethereum</span>
+              <span class="mono-tag">ERC-721</span>
+              <span class="mono-tag">OpenSea</span>
+            </div>
+          </a>
+
+          <!-- Project 2: Sleptly -->
+          <a class="project-box" href="https://vimeo.com/998968271" target="_blank" rel="noopener noreferrer">
+            <div class="project-box-top">
+              <span class="category-chip">E-Commerce Brand</span>
+              <div class="project-date-link">
+                <span>2021 – 2022</span>
+                <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M7 17l9.2-9.2M17 17V8H8"/>
+                </svg>
+              </div>
+            </div>
+            <h3 class="project-box-title">Sleptly</h3>
+            <p class="project-box-desc">
+              Direct-to-consumer brand focused on weighted blankets. Executed unit economics, supplier validation, storefront design, and video production.
+            </p>
+            <div class="project-box-tags">
+              <span class="mono-tag">E-Commerce</span>
+              <span class="mono-tag">Product Validation</span>
+              <span class="mono-tag">Video Production</span>
+            </div>
+          </a>
+
+          <!-- Project 3: Game Server Infrastructure -->
+          <div class="project-box">
+            <div class="project-box-top">
+              <span class="category-chip">Systems & Infrastructure</span>
+              <div class="project-date-link">
+                <span>2021 – 2023</span>
+              </div>
+            </div>
+            <h3 class="project-box-title">Game Server Infrastructure</h3>
+            <p class="project-box-desc">
+              Administered dedicated Linux game server environments with scheduled backups, custom daemon automation, tuning, and DDoS mitigation.
+            </p>
+            <div class="project-box-tags">
+              <span class="mono-tag">Linux</span>
+              <span class="mono-tag">Systems Admin</span>
+              <span class="mono-tag">Network Admin</span>
+            </div>
+          </div>
+
+          <!-- Project 4: Price Quoting Tool -->
+          <div class="project-box">
+            <div class="project-box-top">
+              <span class="category-chip">Tooling</span>
+              <div class="project-date-link">
+                <span>Print For Fun</span>
+              </div>
+            </div>
+            <h3 class="project-box-title">Dynamic Price Quoting Tool</h3>
+            <p class="project-box-desc">
+              Front-to-back calculation tool allowing clients to specify custom dimensional parameters and receive instant quotes computed via dynamic PHP backend.
+            </p>
+            <div class="project-box-tags">
+              <span class="mono-tag">PHP</span>
+              <span class="mono-tag">JavaScript</span>
+              <span class="mono-tag">Algorithm</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==========================================================================
+           Education Section
+           ========================================================================== -->
+      <section class="content-section" id="education">
+        <div class="section-title-wrap">
+          <h2 class="section-title">Education</h2>
+        </div>
+
+        <div class="education-stack">
+          <div class="edu-item">
+            <div class="edu-head">
+              <h3 class="edu-title">Diploma in Business Studies</h3>
+              <span class="edu-time">Mar 2024 – Dec 2024</span>
+            </div>
+            <span class="edu-place">PSB Academy • Singapore</span>
+            <p class="edu-notes">
+              Graduated with top academic honors (<strong class="text-white">GPA: 5.0 / 5.0</strong>). Specialized in operational strategy, financial modeling, margin optimization, and enterprise feasibility.
+            </p>
+          </div>
+
+          <div class="edu-item">
+            <div class="edu-head">
+              <h3 class="edu-title">Undergraduate Coursework in Computer Science</h3>
+              <span class="edu-time">Aug 2021 – Jan 2023</span>
+            </div>
+            <span class="edu-place">Singapore Management University (SMU)</span>
+            <p class="edu-notes">
+              Completed foundational curriculum: Programming Fundamentals (C, Python), Mathematical Foundations of Computing, Interaction Design & Prototyping, and Critical Thinking.
+            </p>
+          </div>
+
+          <div class="edu-item">
+            <div class="edu-head">
+              <h3 class="edu-title">Singapore-Cambridge GCE A Level</h3>
+              <span class="edu-time">Jan 2014 – Dec 2019</span>
+            </div>
+            <span class="edu-place">Raffles Institution</span>
+            <p class="edu-notes">
+              National School Games Table Tennis <strong class="text-white">Gold Medalist</strong> (2014–2016). Active member of the Computer Science Club.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==========================================================================
+           Skills & Certifications Section
+           ========================================================================== -->
+      <section class="content-section" id="skills">
+        <div class="section-title-wrap">
+          <h2 class="section-title">Skills & Certifications</h2>
+        </div>
+
+        <div class="skills-grid">
+          <div class="skill-group">
+            <span class="skill-group-name">Languages & Web</span>
+            <div class="tags-row">
+              <span class="mono-tag">Python</span>
+              <span class="mono-tag">C</span>
+              <span class="mono-tag">PHP</span>
+              <span class="mono-tag">Solidity</span>
+              <span class="mono-tag">JavaScript</span>
+              <span class="mono-tag">Full-Stack Web</span>
+              <span class="mono-tag">RESTful APIs</span>
+              <span class="mono-tag">HTML5 & CSS3</span>
+              <span class="mono-tag">Git / GitHub</span>
+            </div>
+          </div>
+
+          <div class="skill-group">
+            <span class="skill-group-name">Systems & Security</span>
+            <div class="tags-row">
+              <span class="mono-tag">Linux / Unix Admin</span>
+              <span class="mono-tag">Network Security</span>
+              <span class="mono-tag">Cybersecurity CTFs</span>
+              <span class="mono-tag highlight-tag">Google Cybersecurity Certificate</span>
+              <span class="mono-tag">Game Server Infrastructure</span>
+              <span class="mono-tag">DDoS & Monitoring</span>
+            </div>
+          </div>
+
+          <div class="skill-group">
+            <span class="skill-group-name">Business & Operations</span>
+            <div class="tags-row">
+              <span class="mono-tag">Digital Product Validation</span>
+              <span class="mono-tag">E-Commerce Management</span>
+              <span class="mono-tag">Financial Tracking</span>
+              <span class="mono-tag">Margin Analysis</span>
+              <span class="mono-tag">AI Prompt Engineering</span>
+              <span class="mono-tag">Commercial Photography</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==========================================================================
+           Photos & Moments Section
+           ========================================================================== -->
+      <section class="content-section" id="photos">
+        <div class="section-title-wrap">
+          <h2 class="section-title">Photos & Moments</h2>
+        </div>
+
+        <div class="photos-grid">
+          <div class="photo-card" data-img="img/jon.jpg" data-caption="Jonathan Adriel Poh Yi Wei — Singapore">
+            <img src="img/jon.jpg" alt="Jonathan Adriel Poh Yi Wei" class="photo-img" loading="lazy">
+            <div class="photo-caption-bar">
+              <span>Jonathan Poh</span>
+              <span class="photo-sub">Portrait • Singapore</span>
+            </div>
+          </div>
+
+          <div class="photo-card logo-card" data-img="img/sleptly.png" data-caption="Sleptly — E-Commerce Brand Showcase">
+            <img src="img/sleptly.png" alt="Sleptly Brand" class="photo-img" loading="lazy">
+            <div class="photo-caption-bar">
+              <span>Sleptly</span>
+              <span class="photo-sub">Product Video</span>
+            </div>
+          </div>
+
+          <div class="photo-card logo-card" data-img="img/namelist.png" data-caption="Namelist — Web3 Initiative on OpenSea">
+            <img src="img/namelist.png" alt="Namelist Project" class="photo-img" loading="lazy">
+            <div class="photo-caption-bar">
+              <span>Namelist</span>
+              <span class="photo-sub">Web3 Project</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==========================================================================
+           Contact Section
+           ========================================================================== -->
+      <section class="content-section" id="contact">
+        <div class="section-title-wrap">
+          <h2 class="section-title">Contact</h2>
+        </div>
+
+        <div class="contact-card">
+          <p class="contact-intro">
+            Open to software engineering roles, system administration contracts, and technical collaborations. Reach out directly anytime.
+          </p>
+
+          <div class="contact-details">
+            <div class="contact-row">
+              <span class="contact-key">Email</span>
+              <div class="contact-val">
+                <a href="mailto:shukumaka@gmail.com" class="contact-link">shukumaka@gmail.com</a>
+                <button class="copy-pill" data-copy="shukumaka@gmail.com" title="Copy Email">
+                  <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2">
+                    <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                  </svg>
+                  <span>copy</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="contact-row">
+              <span class="contact-key">Phone</span>
+              <div class="contact-val">
+                <a href="tel:+6592349274" class="contact-link">+65 92349274</a>
+                <button class="copy-pill" data-copy="+6592349274" title="Copy Phone Number">
+                  <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2">
+                    <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                  </svg>
+                  <span>copy</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="contact-row">
+              <span class="contact-key">Location</span>
+              <div class="contact-val">
+                <span class="contact-text">Singapore 🇸🇬 (GMT+8) • Open to Remote</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Quick Message Form -->
+          <form id="contact-form" class="message-form">
+            <div class="form-grid">
+              <input type="text" id="form-name" class="form-field" placeholder="Your Name" required>
+              <input type="email" id="form-email" class="form-field" placeholder="Your Email" required>
+            </div>
+            <textarea id="form-message" class="form-field form-textarea" placeholder="Your message..." rows="3" required></textarea>
+            <div class="form-bottom">
+              <button type="submit" class="submit-btn">
+                <span>Send Message</span>
+                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2">
+                  <line x1="22" y1="2" x2="11" y2="13"></line>
+                  <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+                </svg>
+              </button>
+            </div>
+          </form>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- ==========================================================================
+       Footer
+       ========================================================================== -->
+  <footer class="footer">
+    <div class="footer-container">
+      <div class="footer-copy">
+        © 2026 Jonathan Adriel Poh Yi Wei
+      </div>
+      <div class="footer-links">
+        <a href="https://github.com/japyw" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="https://linkedin.com/in/japyw" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        <a href="resume.pdf" download="Jonathan_Adriel_Poh_Yi_Wei_Resume.pdf">Resume</a>
+        <a href="#about" class="back-top-link">Back to top ↑</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Lightbox Modal for Photo Zoom -->
+  <div class="lightbox" id="lightbox">
+    <button class="lightbox-close" id="lightbox-close" aria-label="Close Lightbox">&times;</button>
+    <img src="" alt="Expanded View" class="lightbox-img" id="lightbox-img">
+    <div class="lightbox-caption" id="lightbox-caption"></div>
+  </div>
+
+  <!-- Minimal Toast Notification -->
+  <div class="toast" id="toast">Copied to clipboard</div>
+
+  <script src="script.js"></script>
+</body>
+</html>
