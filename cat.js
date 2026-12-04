@@ -4,11 +4,11 @@
   var canvas = document.getElementById('cat-canvas');
   if (!canvas) return;
   var ctx = canvas.getContext('2d', { alpha: true });
-  var statusEl = document.getElementById('cat-status');
 
-  // Logical stage dimensions (upscaled crisply via CSS image-rendering: pixelated)
-  var STAGE_W = 208;
-  var STAGE_H = 68;
+  // Full-screen logical pixel grid (1 logical px = 3x3 CSS px)
+  var PIXEL_SCALE = 3;
+  var STAGE_W = Math.ceil(window.innerWidth / PIXEL_SCALE);
+  var STAGE_H = Math.ceil(window.innerHeight / PIXEL_SCALE);
   canvas.width = STAGE_W;
   canvas.height = STAGE_H;
   ctx.imageSmoothingEnabled = false;
@@ -747,27 +747,18 @@
   }
 
   // =========================================================================
-  // STATE MACHINE (Natural, reasonable cat behavior!)
+  // STATE MACHINE (Natural, reasonable full-screen cat behavior!)
   // =========================================================================
 
-  var LABELS = {
-    loaf: 'lounging',
-    sleep: 'napping',
-    yawn: 'yawning',
-    stretch: 'stretching',
-    walk: 'wandering',
-    groom: 'grooming',
-    meow: 'meow~'
-  };
-
   var cat = {
-    x: STAGE_W * 0.48,
-    y: STAGE_H - 10,
+    x: STAGE_W * 0.5,
+    y: Math.min(STAGE_H - 12, Math.max(54, STAGE_H * 0.88)),
     facingRight: false, // false = facing left (just like reference image!)
     state: 'loaf',
     stateTime: 0,
     stateDuration: 4.5,
-    walkTargetX: STAGE_W * 0.48,
+    walkTargetX: STAGE_W * 0.5,
+    walkTargetY: Math.min(STAGE_H - 12, Math.max(54, STAGE_H * 0.88)),
     walkPhase: 0,
     breathe: 0,
     blinkTimer: 2.6,
@@ -778,6 +769,17 @@
     lookX: 0,
     lookY: 0
   };
+
+  function resizeStage() {
+    STAGE_W = Math.max(100, Math.ceil(window.innerWidth / PIXEL_SCALE));
+    STAGE_H = Math.max(80, Math.ceil(window.innerHeight / PIXEL_SCALE));
+    canvas.width = STAGE_W;
+    canvas.height = STAGE_H;
+    ctx.imageSmoothingEnabled = false;
+    cat.x = Math.max(28, Math.min(STAGE_W - 28, cat.x));
+    cat.y = Math.max(46, Math.min(STAGE_H - 12, cat.y));
+  }
+  window.addEventListener('resize', resizeStage);
 
   function pickWeighted(options) {
     var total = 0;
@@ -790,13 +792,32 @@
     return options[0][0];
   }
 
+  function pickWalkTarget() {
+    var marginX = 32;
+    var marginTop = 48;
+    var marginBottom = 14;
+    var cx = STAGE_W * 0.5;
+    var cy = STAGE_H * 0.5;
+
+    for (var attempt = 0; attempt < 12; attempt++) {
+      var tx = marginX + Math.random() * Math.max(10, STAGE_W - marginX * 2);
+      var ty = marginTop + Math.random() * Math.max(10, STAGE_H - marginTop - marginBottom);
+      var dist = Math.hypot(tx - cat.x, ty - cat.y);
+      // Avoid parking directly on top of the centered name/buttons if screen is tall enough
+      var inCenterHero = Math.abs(tx - cx) < 62 && ty > (cy - 42) && ty < (cy + 68);
+      if (dist >= 42 && (!inCenterHero || STAGE_H < 150)) {
+        return { x: tx, y: ty };
+      }
+    }
+    return {
+      x: marginX + Math.random() * Math.max(10, STAGE_W - marginX * 2),
+      y: Math.min(STAGE_H - marginBottom, Math.max(marginTop, STAGE_H * 0.78))
+    };
+  }
+
   function enterState(next) {
     cat.state = next;
     cat.stateTime = 0;
-
-    if (statusEl) {
-      statusEl.textContent = LABELS[next] || next;
-    }
 
     if (next === 'loaf') {
       cat.stateDuration = 4.0 + Math.random() * 4.5;
@@ -814,15 +835,11 @@
       var headX = cat.x + (cat.facingRight ? 14 : -14);
       spawnParticle('note', headX, cat.y - 31);
     } else if (next === 'walk') {
-      // Pick a reasonable destination at least 36px away inside stage bounds
-      var margin = 34;
-      var target = margin + Math.random() * (STAGE_W - margin * 2);
-      if (Math.abs(target - cat.x) < 34) {
-        target = cat.x < STAGE_W / 2 ? STAGE_W - margin - 10 : margin + 10;
-      }
-      cat.walkTargetX = target;
-      cat.facingRight = target > cat.x;
-      cat.stateDuration = 8.0; // fallback max
+      var target = pickWalkTarget();
+      cat.walkTargetX = target.x;
+      cat.walkTargetY = target.y;
+      cat.facingRight = target.x > cat.x;
+      cat.stateDuration = 14.0; // fallback max
     }
   }
 
@@ -835,19 +852,28 @@
     } else if (s === 'stretch') {
       enterState(pickWeighted([['walk', 60], ['loaf', 30], ['meow', 10]]));
     } else if (s === 'walk') {
-      enterState(pickWeighted([['loaf', 45], ['groom', 25], ['meow', 15], ['walk', 15]]));
+      enterState(pickWeighted([['loaf', 40], ['groom', 25], ['meow', 15], ['walk', 20]]));
     } else if (s === 'groom') {
       enterState(pickWeighted([['loaf', 45], ['sleep', 35], ['walk', 20]]));
     } else if (s === 'meow') {
       enterState(pickWeighted([['loaf', 50], ['walk', 35], ['groom', 15]]));
     } else {
       // loaf
-      enterState(pickWeighted([['sleep', 28], ['walk', 26], ['groom', 18], ['yawn', 16], ['meow', 12]]));
+      enterState(pickWeighted([['sleep', 26], ['walk', 32], ['groom', 16], ['yawn', 14], ['meow', 12]]));
     }
   }
 
-  // Subtle interactivity: click/pet the cat!
-  canvas.addEventListener('click', function () {
+  function hitTestCat(clientX, clientY) {
+    var mx = clientX / PIXEL_SCALE;
+    var my = clientY / PIXEL_SCALE;
+    return Math.abs(mx - cat.x) <= 24 && my >= cat.y - 38 && my <= cat.y + 4;
+  }
+
+  // Pet the cat on click anywhere on screen (without blocking links/buttons)
+  window.addEventListener('click', function (e) {
+    if (e.target && e.target.closest && e.target.closest('a, button')) return;
+    if (!hitTestCat(e.clientX, e.clientY)) return;
+
     var headX = cat.x + (cat.facingRight ? 12 : -12);
     spawnParticle('heart', headX - 3, cat.y - 32);
     spawnParticle('heart', headX + 4, cat.y - 28);
@@ -858,15 +884,21 @@
     }
   });
 
-  // Subtle eye gaze toward pointer
+  // Subtle eye gaze toward pointer + pointer cursor when hovering cat
   window.addEventListener('mousemove', function (e) {
-    var rect = canvas.getBoundingClientRect();
-    var mx = ((e.clientX - rect.left) / rect.width) * STAGE_W;
-    var my = ((e.clientY - rect.top) / rect.height) * STAGE_H;
+    var mx = e.clientX / PIXEL_SCALE;
+    var my = e.clientY / PIXEL_SCALE;
     var dx = mx - cat.x;
     if (cat.facingRight) dx = -dx;
     cat.lookX = dx < -15 ? -1 : (dx > 15 ? 1 : 0);
     cat.lookY = (my - (cat.y - 20)) > 12 ? 1 : 0;
+
+    var overInteractive = e.target && e.target.closest && e.target.closest('a, button');
+    if (!overInteractive && hitTestCat(e.clientX, e.clientY)) {
+      document.body.style.cursor = 'pointer';
+    } else {
+      document.body.style.cursor = '';
+    }
   }, { passive: true });
 
   // =========================================================================
@@ -876,18 +908,12 @@
   var lastTs = 0;
 
   function drawFloor() {
-    var isDark = document.documentElement.getAttribute('data-theme') === 'dark';
-    var floorY = cat.y - 4;
-
-    // Minimal crisp pixel ground line
-    ctx.fillStyle = isDark ? 'rgba(255, 255, 255, 0.08)' : 'rgba(24, 24, 27, 0.09)';
-    ctx.fillRect(10, floorY, STAGE_W - 20, 1);
-
-    // Subtle pixel contact shadow beneath the cat
-    var shadowW = cat.state === 'stretch' ? 44 : (cat.state === 'sleep' ? 38 : 34);
+    var floorY = Math.round(cat.y - 4);
+    var shadowW = cat.state === 'stretch' ? 42 : (cat.state === 'sleep' ? 36 : 32);
     var shadowX = Math.round(cat.x - shadowW / 2);
-    ctx.fillStyle = isDark ? 'rgba(0, 0, 0, 0.42)' : 'rgba(24, 24, 27, 0.10)';
-    ctx.fillRect(shadowX + 2, floorY - 1, shadowW - 4, 2);
+    // Subtle soft contact shadow under paws only (no box or ground line)
+    ctx.fillStyle = 'rgba(0, 0, 0, 0.45)';
+    ctx.fillRect(shadowX + 3, floorY - 1, shadowW - 6, 2);
     ctx.fillRect(shadowX, floorY, shadowW, 1);
   }
 
@@ -918,27 +944,36 @@
 
     // State-specific movement & particles
     if (cat.state === 'walk') {
-      var speed = 22; // logical px/sec — smooth & unhurried
-      var dir = cat.facingRight ? 1 : -1;
-      cat.x += dir * speed * dt;
-      var prevStep = Math.floor(cat.walkPhase / Math.PI);
-      cat.walkPhase += dt * 7.8;
-      if (Math.floor(cat.walkPhase / Math.PI) !== prevStep) {
-        // Subtle tiny paw dust puff on step
-        particles.push({
-          type: 'dust',
-          x: cat.x - dir * 8 + (Math.random() - 0.5) * 4,
-          y: cat.y - 5,
-          vx: -dir * (4 + Math.random() * 4),
-          vy: -3 - Math.random() * 2,
-          age: 0,
-          life: 0.45
-        });
-      }
+      var speed = 24; // logical px/sec — smooth & unhurried
+      var dx = cat.walkTargetX - cat.x;
+      var dy = cat.walkTargetY - cat.y;
+      var dist = Math.hypot(dx, dy);
 
-      if ((dir > 0 && cat.x >= cat.walkTargetX) || (dir < 0 && cat.x <= cat.walkTargetX)) {
+      if (dist <= speed * dt + 0.5) {
         cat.x = cat.walkTargetX;
+        cat.y = cat.walkTargetY;
         transitionNext();
+      } else {
+        var vx = (dx / dist) * speed;
+        var vy = (dy / dist) * speed;
+        cat.x += vx * dt;
+        cat.y += vy * dt;
+        if (Math.abs(dx) > 1) cat.facingRight = dx > 0;
+
+        var prevStep = Math.floor(cat.walkPhase / Math.PI);
+        cat.walkPhase += dt * 8.0;
+        if (Math.floor(cat.walkPhase / Math.PI) !== prevStep) {
+          var dir = cat.facingRight ? 1 : -1;
+          particles.push({
+            type: 'dust',
+            x: cat.x - dir * 8 + (Math.random() - 0.5) * 4,
+            y: cat.y - 5,
+            vx: -dir * (4 + Math.random() * 4),
+            vy: -3 - Math.random() * 2,
+            age: 0,
+            life: 0.45
+          });
+        }
       }
     } else if (cat.state === 'sleep') {
       cat.zzzTimer -= dt;
@@ -987,13 +1022,12 @@
     blitSprite(cat.x, cat.y + settleY, cat.facingRight);
 
     // Draw floating pixel particles
-    var isDark = document.documentElement.getAttribute('data-theme') === 'dark';
     for (var i = 0; i < particles.length; i++) {
       var p = particles[i];
       var alpha = 1 - (p.age / p.life);
       if (p.type === 'zzz') {
         var glyph = p.age > 0.8 ? 'Z' : 'z';
-        drawGlyph(glyph, p.x, p.y, isDark ? '#a1a1aa' : '#71717a', alpha * 0.85);
+        drawGlyph(glyph, p.x, p.y, '#a1a1aa', alpha * 0.85);
       } else if (p.type === 'heart') {
         drawGlyph('heart', p.x, p.y, '#e85d75', alpha);
       } else if (p.type === 'note') {
@@ -1001,7 +1035,7 @@
       } else if (p.type === 'dust') {
         ctx.save();
         ctx.globalAlpha = Math.max(0, alpha * 0.45);
-        ctx.fillStyle = isDark ? '#a1a1aa' : '#71717a';
+        ctx.fillStyle = '#a1a1aa';
         ctx.fillRect(Math.round(p.x), Math.round(p.y), 1, 1);
         ctx.restore();
       }
