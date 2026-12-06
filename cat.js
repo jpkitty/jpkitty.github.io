@@ -863,16 +863,21 @@
     }
   }
 
-  function hitTestCat(clientX, clientY) {
+  function hitTestCat(clientX, clientY, isTouch) {
     var mx = clientX / PIXEL_SCALE;
     var my = clientY / PIXEL_SCALE;
-    return Math.abs(mx - cat.x) <= 24 && my >= cat.y - 38 && my <= cat.y + 4;
+    var pad = isTouch ? 12 : 2;
+    return Math.abs(mx - cat.x) <= (24 + pad) && my >= (cat.y - 38 - pad) && my <= (cat.y + 4 + pad);
   }
 
-  // Pet the cat on click anywhere on screen (without blocking links/buttons)
-  window.addEventListener('click', function (e) {
-    if (e.target && e.target.closest && e.target.closest('a, button')) return;
-    if (!hitTestCat(e.clientX, e.clientY)) return;
+  // Expose hit test for coordination with rain.js
+  window.__catHitTest = hitTestCat;
+
+  var lastPetTs = 0;
+  function petCat() {
+    var now = performance.now();
+    if (now - lastPetTs < 260) return;
+    lastPetTs = now;
 
     var headX = cat.x + (cat.facingRight ? 12 : -12);
     spawnParticle('heart', headX - 3, cat.y - 32);
@@ -882,19 +887,64 @@
     } else {
       enterState('meow');
     }
-  });
+  }
 
-  // Subtle eye gaze toward pointer + pointer cursor when hovering cat
-  window.addEventListener('mousemove', function (e) {
-    var mx = e.clientX / PIXEL_SCALE;
-    var my = e.clientY / PIXEL_SCALE;
+  function updateCatGaze(clientX, clientY) {
+    var mx = clientX / PIXEL_SCALE;
+    var my = clientY / PIXEL_SCALE;
     var dx = mx - cat.x;
     if (cat.facingRight) dx = -dx;
     cat.lookX = dx < -15 ? -1 : (dx > 15 ? 1 : 0);
     cat.lookY = (my - (cat.y - 20)) > 12 ? 1 : 0;
+  }
+
+  // Pet the cat on click anywhere on screen (without blocking links/buttons)
+  var lastTouchPetTs = 0;
+  window.addEventListener('click', function (e) {
+    if (performance.now() - lastTouchPetTs < 450) return;
+    if (e.target && e.target.closest && e.target.closest('a, button')) return;
+    if (!hitTestCat(e.clientX, e.clientY, false)) return;
+    petCat();
+  });
+
+  // Mobile touch support: tap or gently rub the cat to pet it
+  var lastRubPetTs = 0;
+  window.addEventListener('touchstart', function (e) {
+    if (!e.touches || !e.touches.length) return;
+    var t = e.touches[0];
+    updateCatGaze(t.clientX, t.clientY);
+  }, { passive: true });
+
+  window.addEventListener('touchmove', function (e) {
+    if (!e.touches || !e.touches.length) return;
+    var t = e.touches[0];
+    updateCatGaze(t.clientX, t.clientY);
+    if (e.target && e.target.closest && e.target.closest('a, button')) return;
+    var now = performance.now();
+    if (now - lastRubPetTs > 550 && hitTestCat(t.clientX, t.clientY, true)) {
+      lastRubPetTs = now;
+      lastTouchPetTs = now;
+      petCat();
+    }
+  }, { passive: true });
+
+  window.addEventListener('touchend', function (e) {
+    if (!e.changedTouches || !e.changedTouches.length) return;
+    var t = e.changedTouches[0];
+    if (e.target && e.target.closest && e.target.closest('a, button')) return;
+    if (!hitTestCat(t.clientX, t.clientY, true)) return;
+    lastTouchPetTs = performance.now();
+    petCat();
+  }, { passive: true });
+
+  // Subtle eye gaze toward pointer + pointer cursor when hovering cat or poppable drops
+  window.addEventListener('mousemove', function (e) {
+    updateCatGaze(e.clientX, e.clientY);
 
     var overInteractive = e.target && e.target.closest && e.target.closest('a, button');
-    if (!overInteractive && hitTestCat(e.clientX, e.clientY)) {
+    var overCat = !overInteractive && hitTestCat(e.clientX, e.clientY, false);
+    var overDrop = !overInteractive && !overCat && window.__rainHitTest && window.__rainHitTest(e.clientX, e.clientY);
+    if (overCat || overDrop) {
       document.body.style.cursor = 'pointer';
     } else {
       document.body.style.cursor = '';
